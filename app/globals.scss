@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+.container {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+
+  .title-section {
+    text-align: center;
+    margin-bottom: 20px;
+
+    .head-title {
+      font-size: 2.5rem;
+      color: #016fc8;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    .sub-title {
+      font-size: 1.5rem;
+      color: #000;
+      margin: 0;
+    }
+  }
+
+  .todo-input {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+
+    input {
+      font-size: 1.2rem;
+      padding: 10px;
+      margin-right: 10px;
+      flex-grow: 1;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    .add-btn {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      background-color: #016fc8;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #014f9c;
+      }
+    }
+  }
+
+  .todo-list {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+
+    .todo-item {
+      // padding: 10px;
+      // border-bottom: 1px solid #ddd;
+      // display: grid;
+      // grid-template-columns: 1fr auto; // task text | buttons
+      // align-items: center;
+      // transition: background 0.3s;
+
+      .task-text {
+        font-size: 1.2rem;
+        word-break: break-word;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &.completed {
+        // text-decoration: line-through;
+        // background-color: #f1f1f1;
+
+        .task-text {
+          text-decoration: line-through;
+          opacity: 0.6;
+        }
+
+        .edit-btn,
+        .delete-btn {
+          background-color: #cccccc;
+          cursor: not-allowed;
+          opacity: 0.6;
+          pointer-events: none;
+        }
+      }
+
+      span {
+        font-size: 1rem;
+        flex-grow: 1;
+      }
+
+      .button-group {
+        display: grid;
+        grid-template-columns: auto auto;
+        align-items: center;
+        gap: 12px;
+
+        /* Giữ kích thước nút ổn định */
+        button {
+          min-width: 80px;
+          border-radius: 6px;
+          cursor: pointer;
+
+          &:hover:not(:disabled) {
+            transform: scale(1.05);
+          }
+
+          &:disabled {
+            cursor: default;
+            opacity: 0.6;
+            background-color: #dddddd;
+          }
+        }
+
+        .move-btn,
+        .action-btn {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .move-up-btn,
+        .move-down-btn {
+          background-color: #aaaaaa;
+          border: none;
+          color: #fff;
+          padding: 8px;
+          margin-right: 5px;
+          border-radius: 4px;
+          cursor: pointer;
+          width: 32px;
+          min-width: 32px;
+          height: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          // &:disabled {
+          //   background-color: #dddddd;
+          //   cursor: not-allowed;
+
+          // }
+        }
+
+        .complete-btn {
+          background-color: #4caf50;
+          border: none;
+          color: #fff;
+          padding: 8px 12px;
+          margin-right: 5px;
+          border-radius: 4px;
+          cursor: pointer;
+          min-width: 100px;
+          // min-width: 90px;
+
+          &:hover {
+            background-color: #388e3c;
+          }
+        }
+
+        .edit-btn {
+          background-color: #2196f3;
+          border: none;
+          color: #fff;
+          padding: 8px 12px;
+          margin-right: 5px;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: background 0.2s, transform 0.1s;
+
+          &:hover {
+            background-color: #1976d2;
+          }
+        }
+
+        .delete-btn {
+          background-color: red;
+          border: none;
+          color: #fff;
+          padding: 8px 12px;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: background 0.2s, transform 0.1s;
+
+          &:hover {
+            background-color: #f44336;
+          }
+        }
+
+        // button:disabled {
+        //   background-color: #cccccc;
+        //   cursor: not-allowed;
+        //   opacity: 0.6;
+        // }
+      }
+    }
+  }
+}
