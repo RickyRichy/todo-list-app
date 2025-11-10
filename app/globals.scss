@@ -59,50 +59,26 @@
     border-radius: 8px;
 
     .todo-item {
-      // padding: 10px;
-      // border-bottom: 1px solid #ddd;
-      // display: grid;
-      // grid-template-columns: 1fr auto; // task text | buttons
-      // align-items: center;
-      // transition: background 0.3s;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8 12;
+      border: 2px solid #e5e7eb;
+      box-sizing: border-box;
+      border-radius: 8px;
 
       .task-text {
         font-size: 1.2rem;
         word-break: break-word;
-      }
-
-      &:last-child {
-        border-bottom: none;
-      }
-
-      &.completed {
-        // text-decoration: line-through;
-        // background-color: #f1f1f1;
-
-        .task-text {
-          text-decoration: line-through;
-          opacity: 0.6;
-        }
-
-        .edit-btn,
-        .delete-btn {
-          background-color: #cccccc;
-          cursor: not-allowed;
-          opacity: 0.6;
-          pointer-events: none;
-        }
-      }
-
-      span {
-        font-size: 1rem;
         flex-grow: 1;
       }
 
       .button-group {
-        display: grid;
-        grid-template-columns: auto auto;
-        align-items: center;
-        gap: 12px;
+        display: flex;
+        gap: 8px;
+        margin-left: 12px;
 
         /* Giữ kích thước nút ổn định */
         button {
@@ -118,6 +94,8 @@
             cursor: default;
             opacity: 0.6;
             background-color: #dddddd;
+            pointer-events: none;
+
           }
         }
 
@@ -143,12 +121,6 @@
           display: flex;
           align-items: center;
           justify-content: center;
-
-          // &:disabled {
-          //   background-color: #dddddd;
-          //   cursor: not-allowed;
-
-          // }
         }
 
         .complete-btn {
@@ -160,7 +132,6 @@
           border-radius: 4px;
           cursor: pointer;
           min-width: 100px;
-          // min-width: 90px;
 
           &:hover {
             background-color: #388e3c;
@@ -196,11 +167,6 @@
           }
         }
 
-        // button:disabled {
-        //   background-color: #cccccc;
-        //   cursor: not-allowed;
-        //   opacity: 0.6;
-        // }
       }
     }
   }

@@ -1,16 +1,18 @@
-"use client";
-import React, { useState } from "react";
-import TodoInput from "./_components/TodoInput";
-import TodoList from "./_components/TodoList";
+'use client';
+import React, { useState } from 'react';
+import TodoInput from './_components/TodoInput';
+import TodoList from './_components/TodoList';
 
 const TodoApp = () => {
-  const [userInput, setUserInput] = useState("");
-  const [list, setList] = useState<{ id: number; value: string; completed: boolean }[]>([]);
+  const [userInput, setUserInput] = useState('');
+  const [list, setList] = useState<
+    { id: string; value: string; completed: boolean }[]
+  >([]);
   const [editIndex, setEditIndex] = useState<number | null>(null);
 
   // Thêm hoặc sửa
   const handleAction = () => {
-    if (userInput.trim() === "") return;
+    if (userInput.trim() === '') return;
 
     if (editIndex !== null) {
       const updated = list.map((item, i) =>
@@ -19,15 +21,19 @@ const TodoApp = () => {
       setList(updated);
       setEditIndex(null);
     } else {
-      const newItem = { id: Math.random(), value: userInput, completed: false };
+      const newItem = {
+        id: crypto.randomUUID(), // string id
+        value: userInput,
+        completed: false,
+      };
       setList([...list, newItem]);
     }
 
-    setUserInput("");
+    setUserInput('');
   };
 
   // Xóa
-  const deleteItem = (id: number) => {
+  const deleteItem = (id: string) => {
     setList(list.filter((item) => item.id !== id));
   };
 
@@ -37,24 +43,8 @@ const TodoApp = () => {
     setEditIndex(index);
   };
 
-  // Di chuyển lên
-  const moveUp = (index: number) => {
-    if (index === 0) return;
-    const newList = [...list];
-    [newList[index - 1], newList[index]] = [newList[index], newList[index - 1]];
-    setList(newList);
-  };
-
-  // Di chuyển xuống
-  const moveDown = (index: number) => {
-    if (index === list.length - 1) return;
-    const newList = [...list];
-    [newList[index + 1], newList[index]] = [newList[index], newList[index + 1]];
-    setList(newList);
-  };
-
   // Bật / tắt hoàn thành
-  const toggleComplete = (id: number) => {
+  const toggleComplete = (id: string) => {
     const updated = list.map((item) =>
       item.id === id ? { ...item, completed: !item.completed } : item
     );
@@ -62,10 +52,12 @@ const TodoApp = () => {
   };
 
   return (
-    <div className="container">
-      <div className="title-section">
-        <h1 className="head-title">TODO LIST</h1>
-        <h2 className="sub-title">What&apos;re you waiting for? Do it now</h2>
+    <div className="container mx-auto max-w-xl p-4">
+      <div className="title-section text-center mb-6">
+        <h1 className="head-title text-3xl font-bold">TODO LIST</h1>
+        <h2 className="sub-title text-gray-500">
+          What&apos;re you waiting for? Do it now
+        </h2>
       </div>
 
       <TodoInput
@@ -77,10 +69,9 @@ const TodoApp = () => {
 
       <TodoList
         list={list}
+        setList={setList}
         deleteItem={deleteItem}
         editItem={editItem}
-        moveUp={moveUp}
-        moveDown={moveDown}
         toggleComplete={toggleComplete}
       />
     </div>
