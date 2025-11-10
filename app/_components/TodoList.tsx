@@ -88,7 +88,7 @@ export default function TodoList({
   if (list.length === 0)
     return (
       <div className='text-center text-[1.1rem] text-[#777]'>
-        MOVE YOUR ASS & DO SOMETHING!
+        MOVE YOUR F*CKING ASS & DO SOMETHING!
       </div>
     );
 
@@ -101,13 +101,7 @@ export default function TodoList({
       onDragCancel={handleDragCancel}
     >
       {/* Container có position: relative và overflow: visible để overlay hiển thị đúng */}
-      <div
-        className="todo-list"
-        style={{
-          position: 'relative',
-          overflow: 'visible',
-        }}
-      >
+      <div className="todo-list">
         <SortableContext items={list.map((i) => i.id)} strategy={verticalListSortingStrategy}>
           <div className='flex flex-col gap-[8]'>
             {list.map((item, index) => (
@@ -125,37 +119,8 @@ export default function TodoList({
         </SortableContext>
 
         {/* DragOverlay: hiển thị bản item theo con trỏ, luôn nằm trên các phần tử khác */}
-        <DragOverlay dropAnimation={{ duration: 120, easing: 'ease' }}>
+        <DragOverlay dropAnimation={{ easing: 'ease' }}>
           {activeTask ? (
-            // <div className='todo-item'
-            //   style={{
-            //     width: '100%',
-            //     padding: '10px 12px',
-            //     borderRadius: 8,
-            //     boxShadow: '0 12px 30px rgba(0,0,0,0.18)',
-            //     background: activeTask.completed ? '#f0fff0' : '#fff',
-            //     display: 'flex',
-            //     justifyContent: 'space-between',
-            //     alignItems: 'center',
-            //     zIndex: 9999, // chắc chắn nằm trên
-            //     pointerEvents: 'none', // tránh cản sự kiện chuột
-            //   }}
-            // >
-            //   <PiDotsSixVerticalBold />
-              
-            //   <div className='task-text' style={{ flex: 1 }}>{activeTask.value}</div>
-            //   <div className='button-group' style={{ display: 'flex', gap: 8, marginLeft: 12 }}>
-            //     <button disabled className="complete-btn">
-            //       {activeTask.completed ? 'Undo' : 'Complete'}
-            //     </button>
-            //     <button disabled className="edit-btn">
-            //       Edit
-            //     </button>
-            //     <button disabled className="delete-btn">
-            //       Delete
-            //     </button>
-            //   </div>
-            // </div>
             <TodoItem
                 key={activeTask.id}
                 id={activeTask.id}
