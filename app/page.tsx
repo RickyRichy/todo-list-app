@@ -6,7 +6,7 @@ import TodoList from './_components/TodoList';
 const TodoApp = () => {
   const [userInput, setUserInput] = useState('');
   const [list, setList] = useState<
-    { id: string; value: string; completed: boolean }[]
+    { id: string; value: string; completed: boolean; createdAt: string }[]
   >([]);
   const [editIndex, setEditIndex] = useState<number | null>(null);
 
@@ -25,11 +25,13 @@ const TodoApp = () => {
         id: crypto.randomUUID(), // string id
         value: userInput,
         completed: false,
+        createdAt: new Date().toLocaleString(),
       };
       setList([...list, newItem]);
     }
 
     setUserInput('');
+    console.log(new Date().toLocaleString());
   };
 
   // Xóa

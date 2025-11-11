@@ -21,6 +21,7 @@ interface Task {
   id: string;
   value: string;
   completed: boolean;
+  createdAt: string;
 }
 
 interface TodoListProps {
@@ -109,6 +110,7 @@ export default function TodoList({
                 key={item.id}
                 id={item.id}
                 value={item.value}
+                createdAt={item.createdAt}
                 completed={item.completed}
                 onToggleComplete={() => toggleComplete(item.id)}
                 onDelete={() => deleteItem(item.id)}
@@ -125,6 +127,7 @@ export default function TodoList({
                 key={activeTask.id}
                 id={activeTask.id}
                 value={activeTask.value}
+                createdAt={activeTask.createdAt}
                 completed={activeTask.completed}
                 onToggleComplete={() => toggleComplete(activeTask.id)}
                 onDelete={() => deleteItem(activeTask.id)}
